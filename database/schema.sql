@@ -47,6 +47,7 @@ CREATE TABLE profil_perusahaan (
     email VARCHAR(100),
     jam_operasional VARCHAR(150),
     maps_embed TEXT,
+    maps_link VARCHAR(600),
     meta_title VARCHAR(160),
     meta_description VARCHAR(255),
     izin_ppiu VARCHAR(150),

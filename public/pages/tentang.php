@@ -13,6 +13,9 @@ $nilai = [
     ['icon' => 'verified_user', 'title' => 'Akad yang Jelas', 'text' => 'Biaya all-in disampaikan terbuka sejak awal, tanpa pungutan tersembunyi, sesuai izin PPIU Kemenag RI Akreditasi A.'],
 ];
 
+/* Alt gambar diambil dari field profil (CMS), bukan teks hardcoded. */
+$altProfilHero = 'Griya konsultasi ' . (trim((string) ($profil['nama_perusahaan'] ?? '')) ?: APP_NAME);
+
 meta_halaman_apply('tentang', $metaTitle, $metaDescription);
 
 require PUBLIC_PATH . '/partials/head.php';
@@ -49,7 +52,7 @@ require PUBLIC_PATH . '/partials/header.php';
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-start">
       <div class="lg:col-span-5">
         <div class="rounded-xl overflow-hidden border border-[#E4D8D0] shadow-sm aspect-[4/5] relative">
-          <img class="w-full h-full object-cover" alt="Suasana pendampingan jamaah" src="<?= upload_url('hero-utama.jpg', 'profil') ?>"/>
+          <img class="w-full h-full object-cover" alt="<?= e($altProfilHero) ?>" src="<?= upload_url('hero-utama.jpg', 'profil') ?>"/>
           <div class="absolute inset-0 bg-gradient-to-t from-[#2B2520]/70 via-transparent to-transparent"></div>
           <div class="absolute bottom-4 left-4 right-4 text-white font-body-sm text-body-sm">
             Griya Sakinah &mdash; ruang konsultasi jamaah sebelum keberangkatan.

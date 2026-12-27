@@ -28,6 +28,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             'email'                => $opt(trim((string) ($_POST['email'] ?? ''))),
             'jam_operasional'      => $opt(trim((string) ($_POST['jam_operasional'] ?? ''))),
             'maps_embed'           => $opt(trim((string) ($_POST['maps_embed'] ?? ''))),
+            'maps_link'            => $opt(trim((string) ($_POST['maps_link'] ?? ''))),
             'meta_title'           => $opt(trim((string) ($_POST['meta_title'] ?? ''))),
             'meta_description'     => $opt(trim((string) ($_POST['meta_description'] ?? ''))),
             'izin_ppiu'            => $opt(trim((string) ($_POST['izin_ppiu'] ?? ''))),
@@ -198,7 +199,16 @@ require ADMIN_PATH . '/partials/sidebar.php';
           <div class="flex flex-col gap-1.5">
             <label class="font-label-md text-label-md font-medium text-on-surface" for="maps_embed">Embed Peta (Google Maps)</label>
             <input class="w-full bg-surface-container-low rounded px-3 py-2 font-body-sm text-body-sm text-on-surface outline-none focus:bg-surface-container-lowest" id="maps_embed" name="maps_embed" type="text" maxlength="600" placeholder="https://www.google.com/maps/embed?pb=..." value="<?= old_value($oldProfil, 'maps_embed') ?>"/>
+            <?= field_error($errors, 'maps_embed') ?>
+            <p class="font-label-sm text-label-sm text-on-surface-variant">Isi tautan embed untuk menampilkan peta di halaman kontak.</p>
           </div>
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <label class="font-label-md text-label-md font-medium text-on-surface" for="maps_link">Tautan Google Maps (tombol "Buka Petunjuk Arah")</label>
+          <input class="w-full bg-surface-container-low rounded px-3 py-2 font-body-sm text-body-sm text-on-surface outline-none focus:bg-surface-container-lowest" id="maps_link" name="maps_link" type="text" maxlength="600" placeholder="https://maps.app.goo.gl/..." value="<?= old_value($oldProfil, 'maps_link') ?>"/>
+          <?= field_error($errors, 'maps_link') ?>
+          <p class="font-label-sm text-label-sm text-on-surface-variant">Tautan peta biasa (bukan tautan embed). Jika dikosongkan, tombol arah akan memakai pencarian alamat di atas.</p>
         </div>
 
         <div class="flex flex-col gap-1.5">

@@ -197,6 +197,14 @@ function validate_profil(array $i): array
     batas($errors, $i, 'telepon', 60, 'Telepon');
     batas($errors, $i, 'email', 100, 'Surel');
     batas($errors, $i, 'jam_operasional', 150, 'Jam operasional');
+    // Audit Frontend SEC-F #1: maps_embed/maps_link wajib berupa URL valid, bukan konten bebas.
+    foreach (['maps_embed', 'maps_link'] as $fld) {
+        $nilai = trim((string) ($i[$fld] ?? ''));
+        if ($nilai !== '' && !filter_var($nilai, FILTER_VALIDATE_URL)) {
+            $errors[$fld] = 'Tautan harus berupa URL valid yang diawali http:// atau https://.';
+        }
+        batas($errors, $i, $fld, 600, 'Tautan peta');
+    }
     batas($errors, $i, 'meta_title', 160, 'Meta title');
     batas($errors, $i, 'meta_description', 255, 'Meta description');
     return $errors;

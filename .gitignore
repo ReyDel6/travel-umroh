@@ -13,3 +13,12 @@ design/
 .DS_Store
 Thumbs.db
 *.log
+
+# Dependensi build (Tailwind CLI)
+node_modules/
+# safety ignore
+.env
+.env.*
+!.env.example
+vendor/
+.next/

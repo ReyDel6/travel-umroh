@@ -1,5 +1,19 @@
-tailwind.config = {
+/**
+ * Tailwind CSS build config — Sakinah Journeys (Travel Umroh).
+ * Sumber tema design system "Serene Sanctuary Umrah".
+ *
+ * Build: npm run build:css  →  public/assets/tailwind.build.css
+ * (Menggantikan pemakaian Play CDN + public/assets/tailwind-config.js.)
+ */
+module.exports = {
   darkMode: "class",
+  content: [
+    "./public/**/*.php",
+    "./admin/**/*.php",
+    "./app/**/*.php",
+    "./index.php",
+    "./router.php",
+  ],
   theme: {
     extend: {
       colors: {

@@ -255,6 +255,70 @@ class PaketModel
         }
     }
 
+    /* ---------- Relasi bulk (hindari N+1 pada daftar) ---------- */
+
+    /**
+     * Jalankan query relasi untuk banyak paket sekaligus (satu query IN),
+     * hasil dikelompokkan per paket_id. Menghindari N+1 di halaman daftar.
+     */
+    private function bulkBy(string $sql, array $paketIds): array
+    {
+        $paketIds = array_values(array_unique(array_filter(array_map('intval', $paketIds))));
+        if (!$paketIds) {
+            return [];
+        }
+        $holders = implode(',', array_fill(0, count($paketIds), '?'));
+        $rows = $this->stmt(str_replace('__IDS__', $holders, $sql), $paketIds)->fetchAll();
+        $grouped = [];
+        foreach ($rows as $row) {
+            $grouped[(int) $row['bulk_paket_id']][] = $row;
+        }
+        return $grouped;
+    }
+
+    /** @return array<int, array<int, array>> keyed by paket_id */
+    public function getHargaBulk(array $paketIds): array
+    {
+        return $this->bulkBy(
+            "SELECT h.*, h.paket_id AS bulk_paket_id FROM harga_paket h WHERE h.paket_id IN (__IDS__)
+             ORDER BY FIELD(h.tipe_kamar,'quad','triple','double')",
+            $paketIds
+        );
+    }
+
+    /** @return array<int, array<int, array>> keyed by paket_id */
+    public function getFasilitasBulk(array $paketIds): array
+    {
+        return $this->bulkBy(
+            'SELECT f.*, pf.paket_id AS bulk_paket_id FROM fasilitas f
+             JOIN paket_fasilitas pf ON pf.fasilitas_id = f.id
+             WHERE pf.paket_id IN (__IDS__) ORDER BY f.nama',
+            $paketIds
+        );
+    }
+
+    /** @return array<int, array<int, array>> keyed by paket_id */
+    public function getHotelsBulk(array $paketIds): array
+    {
+        return $this->bulkBy(
+            'SELECT h.*, ph.paket_id AS bulk_paket_id FROM hotel h
+             JOIN paket_hotel ph ON ph.hotel_id = h.id
+             WHERE ph.paket_id IN (__IDS__) ORDER BY h.nama',
+            $paketIds
+        );
+    }
+
+    /** @return array<int, array<int, array>> keyed by paket_id */
+    public function getMaskapaiBulk(array $paketIds): array
+    {
+        return $this->bulkBy(
+            'SELECT m.*, pm.paket_id AS bulk_paket_id FROM maskapai m
+             JOIN paket_maskapai pm ON pm.maskapai_id = m.id
+             WHERE pm.paket_id IN (__IDS__) ORDER BY m.nama',
+            $paketIds
+        );
+    }
+
     /* ---------- Relasi: itinerary ---------- */
 
     public function getItinerary(int $paketId): array

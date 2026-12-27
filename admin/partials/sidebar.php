@@ -15,7 +15,7 @@ $menuGroups = [
             ['key' => 'paket', 'label' => 'Paket Umroh', 'icon' => 'inventory_2', 'path' => 'admin/paket/index.php'],
             ['key' => 'jadwal', 'label' => 'Jadwal Keberangkatan', 'icon' => 'flight_takeoff', 'path' => 'admin/jadwal/index.php'],
             ['key' => 'fasilitas', 'label' => 'Fasilitas', 'icon' => 'checklist', 'path' => 'admin/fasilitas/index.php'],
-            ['key' => 'hotel', 'label' => 'Hotel &amp; Akomodasi', 'icon' => 'hotel', 'path' => 'admin/hotel/index.php'],
+            ['key' => 'hotel', 'label' => 'Hotel & Akomodasi', 'icon' => 'hotel', 'path' => 'admin/hotel/index.php'],
             ['key' => 'maskapai', 'label' => 'Maskapai', 'icon' => 'flight', 'path' => 'admin/maskapai/index.php'],
         ],
     ],
@@ -23,17 +23,17 @@ $menuGroups = [
         'label' => 'Konten Situs',
         'items' => [
             ['key' => 'galeri', 'label' => 'Galeri Dokumentasi', 'icon' => 'photo_library', 'path' => 'admin/galeri/index.php'],
-            ['key' => 'artikel', 'label' => 'Artikel &amp; Jurnal', 'icon' => 'edit_note', 'path' => 'admin/artikel/index.php'],
+            ['key' => 'artikel', 'label' => 'Artikel & Jurnal', 'icon' => 'edit_note', 'path' => 'admin/artikel/index.php'],
             ['key' => 'faq', 'label' => 'Pertanyaan Umum', 'icon' => 'quiz', 'path' => 'admin/faq/index.php'],
             ['key' => 'testimoni', 'label' => 'Testimoni', 'icon' => 'rate_review', 'path' => 'admin/testimoni/index.php'],
         ],
     ],
     [
-        'label' => 'Pelayanan &amp; Sistem',
+        'label' => 'Pelayanan & Sistem',
         'items' => [
-            ['key' => 'inquiry', 'label' => 'Inquiry &amp; Konsultasi', 'icon' => 'support_agent', 'path' => 'admin/inquiry/index.php'],
+            ['key' => 'inquiry', 'label' => 'Inquiry & Konsultasi', 'icon' => 'support_agent', 'path' => 'admin/inquiry/index.php'],
             ['key' => 'meta', 'label' => 'SEO Halaman Publik', 'icon' => 'travel_explore', 'path' => 'admin/meta.php'],
-            ['key' => 'profil', 'label' => 'Profil &amp; Pengaturan', 'icon' => 'tune', 'path' => 'admin/profil.php'],
+            ['key' => 'profil', 'label' => 'Profil & Pengaturan', 'icon' => 'tune', 'path' => 'admin/profil.php'],
         ],
     ],
 ];
@@ -51,14 +51,14 @@ $menuGroups = [
     </a>
     <?php foreach ($menuGroups as $group): ?>
     <div class="px-4 pt-4 pb-1">
-      <span class="font-label-sm text-label-sm text-outline px-3 uppercase tracking-wider"><?= $group['label'] ?></span>
+      <span class="font-label-sm text-label-sm text-outline px-3 uppercase tracking-wider"><?= e($group['label']) ?></span>
     </div>
     <nav class="flex flex-col gap-1 px-3">
       <?php foreach ($group['items'] as $item): $isActive = $activeMenu === $item['key']; ?>
       <a class="flex items-center gap-3 px-3 py-2.5 rounded transition-all <?= $isActive ? 'bg-primary-container text-on-primary font-semibold shadow-sm' : 'text-on-surface-variant font-label-md text-label-md hover:bg-surface-container-high hover:text-on-surface' ?>"
          href="<?= url($item['path']) ?>"<?= $isActive ? ' aria-current="page"' : '' ?>>
-        <span class="material-symbols-outlined text-[20px]"><?= $item['icon'] ?></span>
-        <span><?= $item['label'] ?></span>
+        <span class="material-symbols-outlined text-[20px]"><?= e($item['icon']) ?></span>
+        <span><?= e($item['label']) ?></span>
         <?php if ($item['key'] === 'inquiry' && ($countInquiryBaru ?? 0) > 0): ?>
         <span class="ml-auto inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-error text-on-error font-label-sm text-label-sm"><?= (int) $countInquiryBaru ?></span>
         <?php endif; ?>
@@ -84,10 +84,10 @@ $menuGroups = [
       <button type="button" id="btnSidebar" aria-label="Buka menu navigasi" aria-expanded="false" class="lg:hidden w-9 h-9 shrink-0 rounded border border-outline-variant/60 flex items-center justify-center text-primary">
         <span class="material-symbols-outlined text-[20px]">menu</span>
       </button>
-      <form class="w-full max-w-96 flex items-center gap-2 px-3 py-1.5 bg-surface-container-lowest rounded shadow-[0_1px_8px_rgba(0,0,0,0.02)]" method="get" action="<?= url('admin/paket/index.php') ?>">
+      <form class="w-full max-w-96 flex items-center gap-2 px-3 py-1.5 bg-surface-container-lowest rounded shadow-[0_1px_8px_rgba(0,0,0,0.02)]" method="get" action="<?= url('admin/cari.php') ?>">
         <span class="material-symbols-outlined text-outline text-[18px]">search</span>
         <input class="w-full bg-transparent border-0 outline-none font-body-sm text-body-sm text-on-surface placeholder:text-outline focus:outline-none"
-               placeholder="Cari paket..." type="text" name="cari" value="<?= e($_GET['cari'] ?? '') ?>"/>
+               placeholder="Cari di seluruh CMS..." type="text" name="q" maxlength="100" value="<?= e($_GET['q'] ?? '') ?>"/>
       </form>
     </div>
     <div class="flex items-center gap-5">

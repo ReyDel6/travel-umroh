@@ -18,6 +18,13 @@ if (str_starts_with($digitWa, '0')) {
 }
 $waNumber = $digitWa !== '' ? substr($digitWa, 0, 12) : '';
 
+// Tautan "Buka di Google Maps": pakai field khusus; jika kosong, fallback ke pencarian alamat.
+// (Audit SEC-F #2: URL embed iframe tidak boleh dipakai sebagai href.)
+$mapsLink = trim((string) ($profil['maps_link'] ?? ''));
+if ($mapsLink === '' && trim((string) ($profil['alamat'] ?? '')) !== '') {
+    $mapsLink = 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode(trim((string) $profil['alamat']));
+}
+
 $waktuPilihan = [
     'awal_musim' => 'Awal Musim (Nov - Des)',
     'musim_sejuk' => 'Musim Sejuk (Jan - Feb)',
@@ -226,8 +233,8 @@ require PUBLIC_PATH . '/partials/header.php';
             <span class="material-symbols-outlined text-[18px] text-primary">accessible</span>
             <span class="font-body-sm text-body-sm">Dilengkapi fasilitas drop-off mobil dan parkir ramah kursi roda</span>
           </div>
-          <?php if (!empty($profil['maps_embed'])): ?>
-          <a class="mt-1 w-full py-2.5 px-4 bg-surface-container-high hover:bg-surface-container text-tertiary hover:text-primary font-label-md text-label-md rounded text-center transition-colors" href="<?= e($profil['maps_embed']) ?>" rel="noopener noreferrer" target="_blank">
+          <?php if ($mapsLink !== ''): ?>
+          <a class="mt-1 w-full py-2.5 px-4 bg-surface-container-high hover:bg-surface-container text-tertiary hover:text-primary font-label-md text-label-md rounded text-center transition-colors" href="<?= e($mapsLink) ?>" rel="noopener noreferrer" target="_blank">
             Buka Petunjuk Arah Google Maps
           </a>
           <?php endif; ?>

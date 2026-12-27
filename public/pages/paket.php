@@ -7,12 +7,19 @@ $metaDescription = 'Kurasi paket umroh rombongan intim maksimal ' . (!empty($pro
 $modelPaket = model('paket');
 $paketList = $modelPaket->getDaftarAktif();
 
+// Relasi diambil sekaligus (bulk) agar tidak N+1 query per paket.
+$paketIds = array_map(static fn (array $p): int => (int) $p['id'], $paketList);
+$jadwalBulk = model('jadwal')->getByPaketBulk($paketIds);
+$hotelBulk = $modelPaket->getHotelsBulk($paketIds);
+$maskapaiBulk = $modelPaket->getMaskapaiBulk($paketIds);
+$fasilitasBulk = $modelPaket->getFasilitasBulk($paketIds);
+
 $rows = [];
 $durasiSet = [];
 foreach ($paketList as $p) {
     $id = (int) $p['id'];
     $jadwal = array_values(array_filter(
-        model('jadwal')->getByPaket($id),
+        $jadwalBulk[$id] ?? [],
         static fn (array $j): bool => (string) $j['tanggal_berangkat'] >= date('Y-m-d')
     ));
     $bulans = [];
@@ -42,9 +49,9 @@ foreach ($paketList as $p) {
         'bulans'    => array_values(array_unique($bulans)),
         'harga'     => $harga,
         'tier'      => $tier,
-        'hotel'     => $modelPaket->getHotels($id),
-        'maskapai'  => $modelPaket->getMaskapai($id),
-        'fasilitas' => $modelPaket->getFasilitas($id),
+        'hotel'     => $hotelBulk[$id] ?? [],
+        'maskapai'  => $maskapaiBulk[$id] ?? [],
+        'fasilitas' => $fasilitasBulk[$id] ?? [],
     ];
 }
 ksort($durasiSet);

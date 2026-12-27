@@ -1,0 +1,13 @@
+{
+  "name": "sakinah-journeys",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Travel Umroh — Sakinah Journeys (Company Profile & CMS)",
+  "scripts": {
+    "build:css": "tailwindcss -c tailwind.config.js -i assets/tailwind.css -o public/assets/tailwind.build.css --minify",
+    "watch:css": "tailwindcss -c tailwind.config.js -i assets/tailwind.css -o public/assets/tailwind.build.css --watch"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.17"
+  }
+}

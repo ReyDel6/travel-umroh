@@ -36,6 +36,7 @@ class ProfilModel
             'email'                => $d['email'] ?? null,
             'jam_operasional'      => $d['jam_operasional'] ?? null,
             'maps_embed'           => $d['maps_embed'] ?? null,
+            'maps_link'            => $d['maps_link'] ?? null,
             'meta_title'           => $d['meta_title'] ?? null,
             'meta_description'     => $d['meta_description'] ?? null,
             'izin_ppiu'            => $d['izin_ppiu'] ?? null,
@@ -49,7 +50,7 @@ class ProfilModel
             $this->stmt(
                 'UPDATE profil_perusahaan SET nama_perusahaan = :nama_perusahaan, tagline = :tagline, tentang_kami = :tentang_kami,
                         alamat = :alamat, telepon = :telepon, email = :email, jam_operasional = :jam_operasional,
-                        maps_embed = :maps_embed, meta_title = :meta_title, meta_description = :meta_description,
+                        maps_embed = :maps_embed, maps_link = :maps_link, meta_title = :meta_title, meta_description = :meta_description,
                         izin_ppiu = :izin_ppiu, tahun_berdiri = :tahun_berdiri, stat_grup_maks = :stat_grup_maks,
                         stat_rasio_pembimbing = :stat_rasio_pembimbing, stat_sesi_manasik = :stat_sesi_manasik
                  WHERE id = :id',
@@ -57,8 +58,8 @@ class ProfilModel
             );
         } else {
             $this->stmt(
-                'INSERT INTO profil_perusahaan (nama_perusahaan, tagline, tentang_kami, alamat, telepon, email, jam_operasional, maps_embed, meta_title, meta_description, izin_ppiu, tahun_berdiri, stat_grup_maks, stat_rasio_pembimbing, stat_sesi_manasik)
-                 VALUES (:nama_perusahaan, :tagline, :tentang_kami, :alamat, :telepon, :email, :jam_operasional, :maps_embed, :meta_title, :meta_description, :izin_ppiu, :tahun_berdiri, :stat_grup_maks, :stat_rasio_pembimbing, :stat_sesi_manasik)',
+                'INSERT INTO profil_perusahaan (nama_perusahaan, tagline, tentang_kami, alamat, telepon, email, jam_operasional, maps_embed, maps_link, meta_title, meta_description, izin_ppiu, tahun_berdiri, stat_grup_maks, stat_rasio_pembimbing, stat_sesi_manasik)
+                 VALUES (:nama_perusahaan, :tagline, :tentang_kami, :alamat, :telepon, :email, :jam_operasional, :maps_embed, :maps_link, :meta_title, :meta_description, :izin_ppiu, :tahun_berdiri, :stat_grup_maks, :stat_rasio_pembimbing, :stat_sesi_manasik)',
                 $data
             );
         }

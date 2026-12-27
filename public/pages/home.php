@@ -15,21 +15,18 @@ $jadwalList   = model('jadwal')->getMendatang(6);
 $galeriList   = model('galeri')->getPublic(null, 10);
 $artikelList  = model('artikel')->getPublish(3);
 $faqList      = array_slice(model('faq')->getPublic(), 0, 6);
-$testimoniDb  = model('testimoni')->getAktif(4);
+$testimoniList = model('testimoni')->getAktif(6);
 
-/* Contoh media placeholder (foto/video) agar halaman terasa hidup. */
-$mediaContoh = [
-    [
-        'nama' => 'Keluarga Bapak Rahmat', 'asal' => 'Medan',
-        'teks' => 'Kami berangkat bertiga, ibu 68 tahun ikut mulus. Pendampingnya perhatian, hotelnya dekat masjid, dan semua kebutuhan diurus rapi.', 'foto' => 'galeri-07.jpg', 'contoh' => true,
-    ],
-    [
-        'nama' => 'Siti & Rombongan Komplek', 'asal' => 'Makassar',
-        'teks' => 'Padat ibadah tapi tetap santai. Tiga sesi manasiknya membuat semua anggota rombongan siap dan tenang, termasuk yang pertama kali.', 'foto' => 'galeri-04.jpg', 'contoh' => true,
-    ],
-];
-
-$testimoniList = array_merge($testimoniDb, $mediaContoh);
+/* Alt gambar statis diambil dari data CMS (judul galeri / field profil), bukan teks hardcoded.
+   Peta nama-file -> judul galeri untuk kolase & poster video di beranda. */
+$galeriJudulMap = [];
+foreach (model('galeri')->getAll() as $g) {
+    $namaGambar = (string) ($g['gambar'] ?? '');
+    if ($namaGambar !== '' && trim((string) ($g['judul'] ?? '')) !== '') {
+        $galeriJudulMap[$namaGambar] = (string) $g['judul'];
+    }
+}
+$namaPt = trim((string) ($profil['nama_perusahaan'] ?? '')) ?: APP_NAME;
 
 $videoContoh = [
     ['judul' => 'Sesi manasik hangat keluarga', 'sumber' => 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4', 'poster' => 'galeri-06.jpg'],
@@ -149,12 +146,12 @@ $initials = static function (array $t): string {
     <!-- Kanan: kolase foto -->
     <div class="lg:col-span-5 relative mt-space-lg lg:mt-0">
       <div class="relative">
-        <img class="anim-hero w-full aspect-[4/5] object-cover rounded-2xl border border-outline-variant shadow-xl" style="animation-delay:.2s" loading="eager" decoding="async" alt="Pendampingan jamaah keluarga di pelataran Masjid Nabawi" src="<?= upload_url('hero-utama.jpg', 'profil') ?>"/>
+        <img class="anim-hero w-full aspect-[4/5] object-cover rounded-2xl border border-outline-variant shadow-xl" style="animation-delay:.2s" loading="eager" decoding="async" alt="<?= e('Perjalanan umroh ' . $namaPt) ?>" src="<?= upload_url('hero-utama.jpg', 'profil') ?>"/>
         <div class="anim-hero absolute -bottom-5 -left-4 sm:-left-8 w-32 sm:w-40 rounded-xl overflow-hidden border-2 border-white shadow-lg" style="animation-delay:.5s">
-          <img class="w-full aspect-square object-cover" loading="lazy" decoding="async" alt="Kebersamaan keluarga jamaah" src="<?= upload_url('galeri-05.jpg', 'galeri') ?>"/>
+          <img class="w-full aspect-square object-cover" loading="lazy" decoding="async" alt="<?= e($galeriJudulMap['galeri-05.jpg'] ?? ('Dokumentasi jamaah ' . $namaPt)) ?>" src="<?= upload_url('galeri-05.jpg', 'galeri') ?>"/>
         </div>
         <div class="anim-hero absolute -top-4 -right-3 sm:-right-6 hidden sm:block w-40 rounded-xl overflow-hidden border-2 border-white shadow-lg" style="animation-delay:.65s">
-          <img class="w-full aspect-[4/3] object-cover" loading="lazy" decoding="async" alt="Suasana pelataran Masjid Nabawi" src="<?= upload_url('galeri-11.jpg', 'galeri') ?>"/>
+          <img class="w-full aspect-[4/3] object-cover" loading="lazy" decoding="async" alt="<?= e($galeriJudulMap['galeri-11.jpg'] ?? ('Suasana ibadah jamaah ' . $namaPt)) ?>" src="<?= upload_url('galeri-11.jpg', 'galeri') ?>"/>
         </div>
         <div class="anim-hero absolute top-6 left-4 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/90 backdrop-blur-sm border border-outline-variant shadow-sm" style="animation-delay:.8s">
           <span class="material-symbols-outlined text-secondary text-[16px]">workspace_premium</span>
@@ -322,7 +319,7 @@ $initials = static function (array $t): string {
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md mb-space-lg" data-reveal>
       <?php foreach ($videoContoh as $vc): ?>
       <button type="button" data-video-open data-video-src="<?= e($vc['sumber']) ?>" class="group relative rounded-2xl overflow-hidden aspect-video border border-outline-variant shadow-sm text-left">
-        <img class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" decoding="async" alt="Video: <?= e($vc['judul']) ?>" src="<?= upload_url($vc['poster'], 'galeri') ?>"/>
+        <img class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" decoding="async" alt="<?= e('Video ' . ($galeriJudulMap[$vc['poster']] ?? $vc['judul'])) ?>" src="<?= upload_url($vc['poster'], 'galeri') ?>"/>
         <span class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent"></span>
         <span class="absolute inset-0 flex items-center justify-center">
           <span class="w-14 h-14 rounded-full bg-white/90 backdrop-blur-sm text-primary flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
@@ -491,7 +488,7 @@ $initials = static function (array $t): string {
         </div>
 
         <div class="lg:col-span-6 bg-white text-on-surface p-space-md lg:p-space-lg rounded-2xl shadow-md border border-outline-variant">
-          <form class="flex flex-col gap-space-sm" method="post" action="<?= url('kontak') ?>">
+          <form class="flex flex-col gap-space-sm" method="post" action="<?= url('kontak') ?>#konsultasi">
             <?= csrf_field() ?>
             <input type="hidden" name="aksi" value="kirim_inquiry"/>
             <div>
@@ -539,7 +536,7 @@ $initials = static function (array $t): string {
     <span class="material-symbols-outlined">close</span>
   </button>
   <figure class="max-w-4xl w-full">
-    <img id="lightbox-img" class="max-h-[75vh] w-full object-contain rounded-xl shadow-2xl" alt="Galeri"/>
+    <img id="lightbox-img" class="max-h-[75vh] w-full object-contain rounded-xl shadow-2xl" alt=""/>
     <figcaption id="lightbox-caption" class="mt-3 text-center text-white font-body-md text-body-md"></figcaption>
   </figure>
 </div>

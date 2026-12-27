@@ -37,6 +37,32 @@ class JadwalModel
         return $this->stmt($sql, ['id' => $paketId])->fetchAll();
     }
 
+    /**
+     * Jadwal untuk banyak paket sekaligus (satu query IN), dikelompokkan per paket_id.
+     * Menghindari N+1 pada halaman daftar/dashboard.
+     *
+     * @return array<int, array<int, array>> keyed by paket_id
+     */
+    public function getByPaketBulk(array $paketIds, bool $hanyaAktif = false): array
+    {
+        $paketIds = array_values(array_unique(array_filter(array_map('intval', $paketIds))));
+        if (!$paketIds) {
+            return [];
+        }
+        $holders = implode(',', array_fill(0, count($paketIds), '?'));
+        $sql = "SELECT j.*, j.paket_id AS bulk_paket_id FROM jadwal_keberangkatan j WHERE j.paket_id IN ($holders)";
+        if ($hanyaAktif) {
+            $sql .= " AND j.status = 'dibuka' AND j.tanggal_berangkat >= CURDATE()";
+        }
+        $sql .= ' ORDER BY j.tanggal_berangkat ASC';
+        $rows = $this->stmt($sql, $paketIds)->fetchAll();
+        $grouped = [];
+        foreach ($rows as $row) {
+            $grouped[(int) $row['bulk_paket_id']][] = $row;
+        }
+        return $grouped;
+    }
+
     /** Jadwal mendatang untuk seluruh public (limit). */
     public function getMendatang(int $limit = 6): array
     {

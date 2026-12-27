@@ -14,10 +14,7 @@ $artikelDraft = model('artikel')->countByStatus('draft');
 $inquiryBaru = model('inquiry')->countBaru();
 
 $pakets = model('paket')->getAll();
-$jadwalPerPaket = [];
-foreach ($pakets as $p) {
-    $jadwalPerPaket[$p['id']] = model('jadwal')->getByPaket((int) $p['id']);
-}
+$jadwalPerPaket = model('jadwal')->getByPaketBulk(array_map(static fn (array $p): int => (int) $p['id'], $pakets));
 $inquiryTerbaru = array_slice(model('inquiry')->getAll('baru'), 0, 5);
 $jadwalTerdekat = model('jadwal')->getMendatang(5);
 
@@ -256,8 +253,7 @@ require ADMIN_PATH . '/partials/sidebar.php';
                         $tanggalTerdekat = $j['tanggal_berangkat'];
                     }
                 }
-                $hargaRows = model('paket')->getHarga((int) $p['id']);
-                $hargaTerendah = $hargaRows ? min(array_map(fn($h) => (float) $h['harga'], $hargaRows)) : null;
+                $hargaTerendah = $p['harga_min'] !== null ? (float) $p['harga_min'] : null;
                 $kode = 'SKN-' . strtoupper(substr($p['slug'], 0, 3)) . (int) $p['durasi_hari'];
                 $persen = $kuotaTotal > 0 ? (int) round($kuotaTerpakai / $kuotaTotal * 100) : 0;
             ?>
